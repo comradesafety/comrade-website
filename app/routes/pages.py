@@ -12,6 +12,7 @@ page needs a "coming soon" state again.
 from flask import Blueprint, render_template
 
 from app.email_links import COMRADE_EMAIL, gmail_compose_url
+from app.social_links import COMRADE_INSTAGRAM_URL, COMRADE_LINKEDIN_URL
 from app.routes.recruitment import (
     ACK_FIELDS,
     FORM_STEPS,
@@ -361,10 +362,10 @@ CONTACT_HERO = {
     "note": "Every meaningful idea starts somewhere. Let's start here.",
 }
 
-# Both values are exactly what's already live in footer.html — never a
+# All three values are exactly what's already live in footer.html — never a
 # second, possibly-drifting copy of the same contact details. "icon"
 # names a branch in macros/icons.html; "external" adds target="_blank"
-# rel="noopener noreferrer" -- true for both rows now, since Email
+# rel="noopener noreferrer" -- true for all rows now, since Email
 # opens Gmail's own web compose in a new tab rather than a mailto:
 # handoff (see app/email_links.py for why).
 CONTACT_METHODS_HEADING = "Contact"
@@ -381,7 +382,14 @@ CONTACT_METHODS = [
         "label": "Instagram",
         "icon": "instagram",
         "value": "@comrade_safety",
-        "href": "https://www.instagram.com/comrade_safety/",
+        "href": COMRADE_INSTAGRAM_URL,
+        "external": True,
+    },
+    {
+        "label": "LinkedIn",
+        "icon": "linkedin",
+        "value": "Comrade Safety",
+        "href": COMRADE_LINKEDIN_URL,
         "external": True,
     },
 ]

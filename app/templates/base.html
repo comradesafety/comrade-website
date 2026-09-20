@@ -42,6 +42,21 @@
   <meta name="twitter:image" content="https://www.comradesafety.com{{ url_for('static', filename='images/preview.png') }}">
   <meta name="twitter:image:alt" content="Comrade - Comrades Born To Defy">
 
+  <!-- Organization Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Comrade",
+    "url": "https://www.comradesafety.com",
+    "logo": "https://www.comradesafety.com{{ url_for('static', filename='images/transparent_preview.png') }}",
+    "sameAs": [
+      "{{ comrade_instagram_href }}",
+      "{{ comrade_linkedin_href }}"
+    ]
+  }
+  </script>
+
   <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='images/favicon.ico') }}">
   <link rel="icon" type="image/png" sizes="64x64" href="{{ url_for('static', filename='images/favicon-32.png') }}">
   <link rel="apple-touch-icon" href="{{ url_for('static', filename='images/apple-touch-icon.png') }}">
