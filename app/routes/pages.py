@@ -31,7 +31,7 @@ ABOUT_HERO = {
     "eyebrow": "Who we are",
     "headline": "Safety should never be something you have to remember to carry.",
     "description": (
-        "Comrade is being built around a simple idea: personal safety "
+        "Comrade is being built around a simple idea that personal safety "
         "should integrate naturally into everyday life. We are exploring "
         "new ways to bring thoughtful design and intelligent technology "
         "together in products made for the real world."
