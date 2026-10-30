@@ -16,6 +16,8 @@ import { initializeRecruitmentForm } from "./recruitment-form.js";
 import { initializeCareersSignal } from "./careers-interactions.js";
 import { initializeSelectionProcess } from "./careers-process.js";
 import { initializeAnchorScroll, initializeSmoothAnchorLinks } from "./anchor-scroll.js";
+import { initializeContactCopy } from "./contact-copy.js";
+import { initializeWaitlistModal } from "./waitlist-modal.js";
 
 function initializeComradeApp() {
   initializeNavbarScroll();
@@ -30,6 +32,8 @@ function initializeComradeApp() {
   initializeSelectionProcess();
   initializeAnchorScroll();
   initializeSmoothAnchorLinks();
+  initializeContactCopy();
+  initializeWaitlistModal();
 }
 
 if (document.readyState === "loading") {

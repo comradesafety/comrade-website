@@ -1,10 +1,7 @@
 /*
   contact.css
   Styles for the whole Contact page: hero (headline, description, the
-  contact visual) and the contact methods panel. That's the entire
-  page now -- the waitlist is a Gmail-compose link on the navbar's
-  global CTA (see context_processors.py's WAITLIST_EMAIL_HREF), not a
-  section here at all.
+  contact visual) and the contact methods panel.
 */
 
 /* ---- Hero ---- */
@@ -83,15 +80,7 @@
 }
 
 /* Three nodes circling their own ring at different speeds and
-   alternating directions -- plain CSS rotation on each wrapping
-   group, not JS: a single node on a fixed-radius circle is exactly
-   what `rotate()` already computes natively, no per-frame
-   trigonometry earns its cost here (compare
-   safety-orbit-animation.js, which genuinely needs it for multiple
-   independently-positioned layers). transform-origin is the SVG
-   viewBox's own center (200x200 → 100,100), so each rotation keeps
-   its node exactly on the ring it started on -- there is no code
-   path that could carry a node off its circle. */
+   alternating directions */
 .comrade-contact-visual__orbit--a {
   transform-origin: 100px 100px;
   animation: comrade-contact-orbit 22s linear infinite;
@@ -169,9 +158,8 @@
   }
 }
 
-/* ---- Contact methods: one connected panel, two rows ----
-   Sits on the "deep" alternating band -- the same token Values'/Why's/
-   Philosophy's sections use, right after the hero's plain background. */
+/* ---- Contact methods: one connected panel ----
+   Sits on the "deep" alternating band */
 .comrade-contact-methods {
   background-color: var(--comrade-surface-deep);
 }
@@ -198,13 +186,25 @@
 .comrade-contact-methods__row {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: var(--comrade-space-md);
   padding-block: var(--comrade-space-md);
   color: inherit;
+  position: relative;
 }
 
 .comrade-contact-methods__row + .comrade-contact-methods__row {
   border-top: 1px solid var(--comrade-border);
+}
+
+.comrade-contact-methods__link {
+  display: flex;
+  align-items: center;
+  gap: var(--comrade-space-md);
+  flex: 1;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
 }
 
 .comrade-contact-methods__icon {
@@ -222,7 +222,7 @@
   transition: box-shadow var(--comrade-transition-hover);
 }
 
-.comrade-contact-methods__row:hover .comrade-contact-methods__icon {
+.comrade-contact-methods__link:hover .comrade-contact-methods__icon {
   box-shadow: var(--comrade-neumo-raised-hover);
 }
 
@@ -247,16 +247,119 @@
   color: var(--comrade-text-muted);
 }
 
-/* Wraps instead of truncating: an ellipsis-cut email address (e.g.
-   "comradessafety@…") reads as broken/incomplete, not just
-   abbreviated, since there's no way to tell where it was headed. The
-   panel's own width already gives each row plenty of room, but this
-   still wraps rather than overflows at any width down to mobile. */
+/* Wraps instead of truncating at any screen width */
 .comrade-contact-methods__value {
   font-size: 1rem;
   font-weight: 700;
   color: var(--comrade-text);
   overflow-wrap: break-word;
+}
+
+.comrade-contact-methods__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--comrade-space-xs);
+  flex-shrink: 0;
+}
+
+.comrade-contact-methods__copy-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--comrade-border);
+  background-color: var(--comrade-surface);
+  color: var(--comrade-text-muted);
+  cursor: pointer;
+  transition: background-color var(--comrade-transition-hover),
+              border-color var(--comrade-transition-hover),
+              color var(--comrade-transition-hover),
+              box-shadow var(--comrade-transition-hover),
+              transform var(--comrade-transition-hover);
+}
+
+.comrade-contact-methods__copy-btn:hover {
+  border-color: var(--comrade-primary);
+  color: var(--comrade-primary);
+  background-color: var(--comrade-surface-soft);
+  transform: translateY(-1px);
+}
+
+.comrade-contact-methods__copy-btn:focus-visible {
+  outline: 2px solid var(--comrade-primary);
+  outline-offset: 2px;
+}
+
+.comrade-contact-methods__copy-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+}
+
+.comrade-contact-methods__copy-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.comrade-contact-methods__copy-icon--success {
+  display: none;
+  color: var(--comrade-primary);
+}
+
+.comrade-contact-methods__copy-btn.copied .comrade-contact-methods__copy-icon--default {
+  display: none;
+}
+
+.comrade-contact-methods__copy-btn.copied .comrade-contact-methods__copy-icon--success {
+  display: inline-flex;
+}
+
+.comrade-contact-methods__copy-btn.copied {
+  border-color: var(--comrade-primary);
+  background-color: var(--comrade-surface-soft);
+}
+
+/* Tooltip badge that appears above copy button when clicked */
+.comrade-contact-methods__copy-tooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  padding: 0.25rem 0.55rem;
+  background-color: var(--comrade-text);
+  color: var(--comrade-surface);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border-radius: var(--comrade-radius-sm);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 4px 12px var(--comrade-shadow);
+  z-index: 10;
+}
+
+.comrade-contact-methods__copy-tooltip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 4px;
+  border-style: solid;
+  border-color: var(--comrade-text) transparent transparent transparent;
+}
+
+.comrade-contact-methods__copy-btn.copied .comrade-contact-methods__copy-tooltip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
 }
 
 .comrade-contact-methods__arrow {
@@ -267,6 +370,7 @@
   width: 16px;
   height: 16px;
   color: var(--comrade-primary);
+  text-decoration: none;
   transition: transform var(--comrade-transition-hover);
 }
 
@@ -275,12 +379,25 @@
   height: 100%;
 }
 
-.comrade-contact-methods__row:hover .comrade-contact-methods__arrow {
+.comrade-contact-methods__link:hover ~ .comrade-contact-methods__actions .comrade-contact-methods__arrow,
+.comrade-contact-methods__arrow:hover {
   transform: translate(3px, -3px);
 }
 
 @media (max-width: 576px) {
   .comrade-contact-methods__panel {
     padding-inline: var(--comrade-space-md);
+  }
+
+  .comrade-contact-methods__row {
+    gap: var(--comrade-space-sm);
+  }
+
+  .comrade-contact-methods__link {
+    gap: var(--comrade-space-sm);
+  }
+
+  .comrade-contact-methods__value {
+    font-size: 0.92rem;
   }
 }

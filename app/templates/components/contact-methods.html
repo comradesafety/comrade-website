@@ -1,12 +1,8 @@
 {#
   contact-methods.html
-  Email and Instagram as two rows of one connected panel (a single
-  card with a divider between rows) rather than two separate floating
-  cards -- reads as one deliberate "Contact" component instead of a
-  pair of isolated tiles, and gives each row the panel's full width to
-  work with, which is what actually fixed the email address truncating
-  (see the __value rule in contact.css). Sits on the "deep" alternating
-  band, the same token About's Values/Vision's Why sections use.
+  Email, Instagram, and LinkedIn as connected rows of one panel.
+  Email uses Gmail web compose for seamless universal web dispatch,
+  alongside an instant one-click copy button for clipboard convenience.
 #}
 {% from "macros/icons.html" import icon %}
 
@@ -16,21 +12,56 @@
       <p class="comrade-contact-methods__heading">{{ methods_heading }}</p>
 
       {% for method in methods %}
-      <a
-        href="{{ method.href }}"
-        class="comrade-contact-methods__row"
-        {%- if method.external %}
-        target="_blank"
-        rel="noopener noreferrer"
-        {%- endif %}
-      >
-        <span class="comrade-contact-methods__icon">{{ icon(method.icon) }}</span>
-        <span class="comrade-contact-methods__text">
-          <span class="comrade-contact-methods__label">{{ method.label }}</span>
-          <span class="comrade-contact-methods__value">{{ method.value }}</span>
-        </span>
-        <span class="comrade-contact-methods__arrow">{{ icon("arrow-up-right") }}</span>
-      </a>
+      <div class="comrade-contact-methods__row">
+        <a
+          href="{{ method.href }}"
+          class="comrade-contact-methods__link"
+          {%- if method.external %}
+          target="_blank"
+          rel="noopener noreferrer"
+          {%- endif %}
+          aria-label="{{ method.label }}: {{ method.value }}"
+        >
+          <span class="comrade-contact-methods__icon">{{ icon(method.icon) }}</span>
+          <span class="comrade-contact-methods__text">
+            <span class="comrade-contact-methods__label">{{ method.label }}</span>
+            <span class="comrade-contact-methods__value">{{ method.value }}</span>
+          </span>
+        </a>
+
+        <div class="comrade-contact-methods__actions">
+          {% if method.copyable %}
+          <button
+            type="button"
+            class="comrade-contact-methods__copy-btn"
+            data-copy-text="{{ method.value }}"
+            aria-label="Copy {{ method.label|lower }} address to clipboard"
+            title="Copy {{ method.label|lower }} to clipboard"
+          >
+            <span class="comrade-contact-methods__copy-icon comrade-contact-methods__copy-icon--default">
+              {{ icon("copy") }}
+            </span>
+            <span class="comrade-contact-methods__copy-icon comrade-contact-methods__copy-icon--success">
+              {{ icon("check") }}
+            </span>
+            <span class="comrade-contact-methods__copy-tooltip" aria-hidden="true">Copied!</span>
+          </button>
+          {% endif %}
+
+          <a
+            href="{{ method.href }}"
+            class="comrade-contact-methods__arrow"
+            {%- if method.external %}
+            target="_blank"
+            rel="noopener noreferrer"
+            {%- endif %}
+            aria-hidden="true"
+            tabindex="-1"
+          >
+            {{ icon("arrow-up-right") }}
+          </a>
+        </div>
+      </div>
       {% endfor %}
     </div>
   </div>

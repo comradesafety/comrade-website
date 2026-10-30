@@ -1,0 +1,582 @@
+/*
+  waitlist-modal.css
+  Refined luxury styles for Comrade early-access waitlist modal and page card.
+  Strict light theme adhering exclusively to design tokens in variables.css.
+*/
+
+/* Modal Overlay Wrapper */
+.comrade-waitlist-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1050;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: visibility var(--comrade-transition-normal),
+    opacity var(--comrade-transition-normal);
+}
+
+.comrade-waitlist-modal.is-open {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Semi-transparent blurred backdrop */
+.comrade-waitlist-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(34, 26, 24, 0.42);
+  cursor: pointer;
+}
+
+/* Modal Dialog Card */
+.comrade-waitlist-modal__dialog {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  max-height: min(92vh, 690px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background-color: var(--comrade-surface-soft);
+  border: 1px solid var(--comrade-border);
+  border-radius: var(--comrade-radius-lg);
+  box-shadow: 0 24px 64px -12px var(--comrade-shadow),
+    0 4px 16px var(--comrade-shadow-soft),
+    var(--comrade-neumo-raised);
+  padding: 2rem 2.25rem 1.75rem;
+  transform: translateY(16px) scale(0.97);
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 320ms cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 2;
+
+  /* Custom Slim Scrollbars (Firefox) */
+  scrollbar-width: thin;
+  scrollbar-color: var(--comrade-border-strong) transparent;
+}
+
+.comrade-waitlist-modal.is-open .comrade-waitlist-modal__dialog {
+  transform: translateY(0) scale(1);
+}
+
+/* Custom Slim Scrollbars (Chrome / Edge / Safari) */
+.comrade-waitlist-modal__dialog::-webkit-scrollbar,
+.comrade-waitlist-textarea::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.comrade-waitlist-modal__dialog::-webkit-scrollbar-track,
+.comrade-waitlist-textarea::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.comrade-waitlist-modal__dialog::-webkit-scrollbar-thumb,
+.comrade-waitlist-textarea::-webkit-scrollbar-thumb {
+  background-color: var(--comrade-border-strong);
+  border-radius: var(--comrade-radius-pill);
+}
+
+.comrade-waitlist-modal__dialog::-webkit-scrollbar-thumb:hover,
+.comrade-waitlist-textarea::-webkit-scrollbar-thumb:hover {
+  background-color: var(--comrade-text-muted);
+}
+
+/* Close Icon Button */
+.comrade-waitlist-modal__close {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  width: 2.15rem;
+  height: 2.15rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--comrade-radius-pill);
+  border: 1px solid var(--comrade-border);
+  background-color: var(--comrade-surface);
+  color: var(--comrade-text-muted);
+  box-shadow: 0 2px 6px rgba(94, 47, 32, 0.06);
+  cursor: pointer;
+  transition: background-color var(--comrade-transition-hover),
+    color var(--comrade-transition-hover),
+    transform var(--comrade-transition-hover),
+    border-color var(--comrade-transition-hover),
+    box-shadow var(--comrade-transition-hover);
+}
+
+.comrade-waitlist-modal__close:hover {
+  background-color: var(--comrade-surface-soft);
+  color: var(--comrade-primary);
+  border-color: var(--comrade-primary-light-strong);
+  transform: scale(1.06);
+  box-shadow: 0 4px 10px rgba(94, 47, 32, 0.12);
+}
+
+.comrade-waitlist-modal__close svg {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+/* Header & Eyebrow Badge */
+.comrade-waitlist-modal__header {
+  margin-bottom: 1.15rem;
+  padding-right: 1.75rem;
+}
+
+.comrade-waitlist-modal__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.725rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--comrade-primary);
+  background-color: var(--comrade-primary-light);
+  border: 1px solid var(--comrade-primary-light-strong);
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--comrade-radius-pill);
+  margin-bottom: 0.5rem;
+}
+
+.comrade-waitlist-modal__badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--comrade-primary);
+  box-shadow: 0 0 8px var(--comrade-primary);
+}
+
+.comrade-waitlist-modal__title {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--comrade-text);
+  margin: 0 0 0.35rem;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.comrade-waitlist-modal__desc {
+  font-size: 0.885rem;
+  color: var(--comrade-text-muted);
+  line-height: 1.48;
+  margin: 0;
+}
+
+/* Form Layout */
+.comrade-waitlist-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+/* Honeypot field */
+.comrade-waitlist-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Form Alert Box */
+.comrade-waitlist-alert {
+  display: none;
+  padding: 0.65rem 0.95rem;
+  border-radius: var(--comrade-radius-sm);
+  font-size: 0.825rem;
+  line-height: 1.4;
+  margin-bottom: 0.25rem;
+}
+
+.comrade-waitlist-alert.is-error {
+  display: block;
+  background-color: var(--comrade-primary-light);
+  border: 1px solid var(--comrade-primary-light-strong);
+  color: var(--comrade-primary);
+}
+
+.comrade-waitlist-alert.is-success {
+  display: block;
+  background-color: var(--comrade-surface);
+  border: 1px solid var(--comrade-border-strong);
+  color: var(--comrade-text);
+}
+
+/* Form Group & Labels */
+.comrade-waitlist-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.comrade-waitlist-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.comrade-waitlist-label {
+  font-size: 0.825rem;
+  font-weight: 600;
+  color: var(--comrade-text);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.comrade-waitlist-req {
+  color: var(--comrade-primary);
+  margin-left: 2px;
+  font-weight: 700;
+}
+
+.comrade-waitlist-opt {
+  font-size: 0.725rem;
+  font-weight: 500;
+  color: var(--comrade-text-muted);
+  opacity: 0.7;
+}
+
+/* Inputs and Textareas */
+.comrade-waitlist-input,
+.comrade-waitlist-textarea {
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.9rem;
+  color: var(--comrade-text);
+  background-color: var(--comrade-surface);
+  border: 1px solid var(--comrade-border);
+  border-radius: var(--comrade-radius-sm);
+  padding: 0.6rem 0.85rem;
+  box-shadow: inset 0 1px 2px rgba(94, 47, 32, 0.03);
+  transition: border-color var(--comrade-transition-normal),
+    box-shadow var(--comrade-transition-normal),
+    background-color var(--comrade-transition-normal);
+}
+
+.comrade-waitlist-input {
+  height: 42px;
+}
+
+.comrade-waitlist-input::placeholder,
+.comrade-waitlist-textarea::placeholder {
+  color: var(--comrade-text-muted);
+  opacity: 0.6;
+}
+
+.comrade-waitlist-input:hover,
+.comrade-waitlist-textarea:hover {
+  border-color: var(--comrade-border-strong);
+}
+
+.comrade-waitlist-input:focus,
+.comrade-waitlist-textarea:focus {
+  outline: none;
+  border-color: var(--comrade-primary);
+  box-shadow: 0 0 0 3px var(--comrade-primary-light),
+    inset 0 1px 2px rgba(94, 47, 32, 0.03);
+  background-color: var(--comrade-surface);
+}
+
+.comrade-waitlist-input.has-error,
+.comrade-waitlist-textarea.has-error {
+  border-color: var(--comrade-primary);
+  background-color: var(--comrade-surface);
+  box-shadow: 0 0 0 2px var(--comrade-primary-light-strong);
+}
+
+/* Sized so the 3-line default message displays with zero inner scrollbar */
+.comrade-waitlist-textarea {
+  resize: none;
+  height: 88px;
+  min-height: 88px;
+  line-height: 1.45;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--comrade-border-strong) transparent;
+}
+
+/* Field Inline Error (Hidden when empty to prevent vertical layout jump) */
+.comrade-waitlist-field-error {
+  font-size: 0.775rem;
+  color: var(--comrade-primary);
+  font-weight: 500;
+  line-height: 1.3;
+  margin-top: 0.15rem;
+  display: none;
+}
+
+.comrade-waitlist-field-error:not(:empty) {
+  display: block;
+}
+
+/* Actions and Submit Button */
+.comrade-waitlist-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: 0.35rem;
+}
+
+.comrade-waitlist-submit-btn {
+  justify-content: center;
+  position: relative;
+  width: 100%;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  border-radius: var(--comrade-radius-pill);
+  background-color: var(--comrade-primary);
+  color: var(--comrade-text-on-primary);
+  box-shadow: 0 10px 24px var(--comrade-shadow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  cursor: pointer;
+  transition: transform var(--comrade-transition-fast),
+    background-color var(--comrade-transition-hover),
+    box-shadow var(--comrade-transition-hover);
+}
+
+.comrade-waitlist-submit-btn:hover {
+  background-color: var(--comrade-primary-hover);
+  box-shadow: 0 14px 30px var(--comrade-shadow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.26);
+  transform: translateY(-1px);
+}
+
+.comrade-waitlist-submit-btn:active {
+  transform: translateY(1px);
+  box-shadow: 0 4px 10px var(--comrade-shadow-soft);
+}
+
+.comrade-waitlist-submit-btn.is-loading .comrade-waitlist-submit-btn__text,
+.comrade-waitlist-submit-btn.is-loading .comrade-waitlist-submit-btn__icon {
+  visibility: hidden;
+}
+
+.comrade-waitlist-spinner {
+  display: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: -0.575rem;
+  margin-left: -0.575rem;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: var(--comrade-surface);
+  border-radius: 50%;
+  animation: comrade-spin 0.7s linear infinite;
+}
+
+.comrade-waitlist-submit-btn.is-loading .comrade-waitlist-spinner {
+  display: block;
+}
+
+@keyframes comrade-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.comrade-waitlist-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font-size: 0.775rem;
+  color: var(--comrade-text-muted);
+  text-align: center;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.comrade-waitlist-note__icon {
+  display: inline-flex;
+  width: 14px;
+  height: 14px;
+  color: var(--comrade-primary);
+  flex-shrink: 0;
+}
+
+.comrade-waitlist-note__icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Success View */
+.comrade-waitlist-modal__success-view {
+  text-align: center;
+  padding: 1.5rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.comrade-waitlist-success__icon {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background-color: var(--comrade-primary-light);
+  border: 1px solid var(--comrade-primary-light-strong);
+  color: var(--comrade-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--comrade-neumo-raised);
+}
+
+.comrade-waitlist-success__icon svg {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.comrade-waitlist-success__title {
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--comrade-text);
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.comrade-waitlist-success__desc {
+  font-size: 0.925rem;
+  color: var(--comrade-text-muted);
+  line-height: 1.55;
+  margin: 0;
+  max-width: 380px;
+}
+
+.comrade-waitlist-success__actions {
+  margin-top: 0.5rem;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* Standalone /waitlist Page Specific Styling */
+.comrade-waitlist-page {
+  padding-top: calc(var(--comrade-navbar-height) + var(--comrade-space-md));
+  padding-bottom: var(--comrade-space-xl);
+}
+
+.comrade-waitlist-page__container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--comrade-space-lg);
+}
+
+.comrade-waitlist-page__intro {
+  text-align: center;
+  max-width: 640px;
+}
+
+.comrade-waitlist-page__heading {
+  font-size: clamp(2rem, 4vw, 2.85rem);
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--comrade-text);
+  margin: 0.5rem 0 1rem;
+  letter-spacing: -0.025em;
+}
+
+.comrade-waitlist-page__lead {
+  font-size: 1.05rem;
+  color: var(--comrade-text-muted);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.comrade-waitlist-page__card-wrapper {
+  width: 100%;
+  max-width: 520px;
+}
+
+.comrade-waitlist-page__card {
+  max-height: none;
+  transform: none;
+  box-shadow: var(--comrade-neumo-raised), 0 20px 48px var(--comrade-shadow-soft);
+}
+
+/* Responsive: Mobile Screens (< 576px) */
+@media (max-width: 576px) {
+  .comrade-waitlist-modal {
+    padding: 0.75rem;
+  }
+
+  .comrade-waitlist-modal__dialog {
+    padding: 1.5rem 1.25rem 1.25rem;
+    border-radius: var(--comrade-radius-md);
+    max-height: calc(100vh - 1.5rem);
+  }
+
+  .comrade-waitlist-modal__title {
+    font-size: 1.25rem;
+  }
+
+  .comrade-waitlist-textarea {
+    height: 82px;
+    min-height: 82px;
+  }
+
+  .comrade-waitlist-page {
+    padding-top: calc(var(--comrade-navbar-height) + 1rem);
+    padding-bottom: var(--comrade-space-lg);
+  }
+}
+
+/* Responsive: Short Viewport Screens (< 740px height) */
+@media (max-height: 740px) {
+  .comrade-waitlist-modal {
+    padding: 0.5rem;
+  }
+
+  .comrade-waitlist-modal__dialog {
+    padding: 1.35rem 1.75rem 1.25rem;
+    max-height: calc(100vh - 1rem);
+  }
+
+  .comrade-waitlist-modal__header {
+    margin-bottom: 0.75rem;
+  }
+
+  .comrade-waitlist-modal__title {
+    font-size: 1.25rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .comrade-waitlist-modal__desc {
+    font-size: 0.825rem;
+    line-height: 1.35;
+  }
+
+  .comrade-waitlist-form {
+    gap: 0.6rem;
+  }
+
+  .comrade-waitlist-input {
+    height: 38px;
+    padding: 0.45rem 0.75rem;
+  }
+
+  .comrade-waitlist-textarea {
+    height: 72px;
+    min-height: 72px;
+    padding: 0.45rem 0.75rem;
+  }
+
+  .comrade-waitlist-submit-btn {
+    padding: 0.65rem 1.25rem;
+  }
+}

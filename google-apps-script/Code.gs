@@ -58,6 +58,12 @@ const STATUS_OPTIONS = [
 function doPost(e) {
   try {
     const body = JSON.parse(e.postData.contents);
+
+    // Support waitlist submissions
+    if (body && body.type === "waitlist") {
+      return handleWaitlistSubmission(body);
+    }
+
     const row = body && body.row;
 
     if (!Array.isArray(row) || row.length !== HEADER_ROW.length - 3) {
@@ -429,4 +435,55 @@ function jsonResponse(payload) {
   return ContentService.createTextOutput(JSON.stringify(payload)).setMimeType(
     ContentService.MimeType.JSON
   );
+}
+
+// ============================================================================
+// WAITLIST HANDLER
+// ============================================================================
+
+function handleWaitlistSubmission(body) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = ss.getSheetByName("Waitlist");
+
+  if (!sheet) {
+    sheet = ss.insertSheet("Waitlist");
+    const headers = ["Timestamp", "Full Name", "Email", "Phone", "Message", "Status", "Notes"];
+    sheet.appendRow(headers);
+    const headerRange = sheet.getRange(1, 1, 1, headers.length);
+    headerRange.setBackground("#970747");
+    headerRange.setFontColor("#FFFFFF");
+    headerRange.setFontWeight("bold");
+    sheet.setFrozenRows(1);
+    sheet.setColumnWidth(1, 160);
+    sheet.setColumnWidth(2, 180);
+    sheet.setColumnWidth(3, 200);
+    sheet.setColumnWidth(4, 150);
+    sheet.setColumnWidth(5, 320);
+  }
+
+  const timestamp = body.timestamp || new Date().toISOString();
+  const name = body.name || "N/A";
+  const email = body.email || "N/A";
+  const phone = body.phone || "N/A";
+  const message = body.message || "N/A";
+
+  sheet.appendRow([timestamp, name, email, phone, message, "New", ""]);
+
+  try {
+    if (CONFIG.RECRUITER_EMAIL) {
+      GmailApp.sendEmail(
+        CONFIG.RECRUITER_EMAIL,
+        `[Waitlist Signup] ${name} (${email})`,
+        "",
+        {
+          htmlBody: `<p style="font-family: sans-serif; font-size: 15px;">New waitlist subscriber: <b>${escapeHtml(name)}</b> &lt;${escapeHtml(email)}&gt;</p><p style="font-family: sans-serif; font-size: 14px;"><b>Phone:</b> ${escapeHtml(phone)}<br><b>Message:</b> ${escapeHtml(message)}</p>`,
+          name: "Comrade Waitlist Bot"
+        }
+      );
+    }
+  } catch (emailErr) {
+    console.error("Waitlist alert email error:", emailErr);
+  }
+
+  return jsonResponse({ success: true, message: "Waitlist entry recorded." });
 }

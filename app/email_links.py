@@ -1,37 +1,34 @@
-"""Gmail web-compose links shared by every "contact us by email" spot
-on the site: the navbar's global Join Waitlist CTA, the Contact page's
-Email card, and the footer's Email row.
+"""Email links shared by contact touchpoints on the site.
 
-These used to be plain mailto: links, but a mailto: link only does
-anything if the visitor's browser/OS has a mail app registered as its
-default handler for it -- plenty of visitors don't, and when that's
-missing, clicking a mailto: link does nothing visible at all: no
-error, no dialog, indistinguishable from a broken link. Gmail's own
-web compose URL sidesteps that entirely: it opens in a normal new
-browser tab and works for any visitor with a Google account (Gmail
-prompts sign-in first if they're not already), with the recipient,
-subject, and body already filled in -- no dependency on local mail
-client configuration.
-
-COMRADE_EMAIL is the one place the recipient address is defined; every
-other file builds its link from gmail_compose_url() below rather than
-hardcoding "comradessafety@gmail.com" a second time, so they can never
-quietly drift apart.
+Supports standard RFC 6068 mailto: links configured for universal compatibility
+across Android, iOS, and desktop web browsers, alongside Gmail web-compose fallbacks.
 """
 
-from urllib.parse import urlencode
+from urllib.parse import quote, urlencode
 
 COMRADE_EMAIL = "comradessafety@gmail.com"
 
 
-def gmail_compose_url(to: str = COMRADE_EMAIL, subject: str | None = None, body: str | None = None) -> str:
-    """Build a Gmail web-compose URL, opened via target="_blank" by
-    every call site. urlencode() percent-encodes spaces, newlines,
-    apostrophes, and everything else that isn't a bare unreserved
-    character, the same job quote() did for the old mailto: hrefs --
-    so a multi-line body still arrives well-formed instead of getting
-    cut off at the first special character.
+def mailto_url(to: str = COMRADE_EMAIL, subject: str | None = None, body: str | None = None) -> str:
+    """Build a standard RFC 6068 mailto: URI.
+
+    Uses quote(..., safe='') to ensure spaces are encoded as %20 (not +)
+    and special characters are safely escaped. This guarantees consistent
+    parsing across Android intent handlers, iOS Mail, and desktop email clients.
     """
+    parts = []
+    if subject:
+        parts.append(f"subject={quote(subject, safe='')}")
+    if body:
+        parts.append(f"body={quote(body, safe='')}")
+
+    if parts:
+        return f"mailto:{to}?{'&'.join(parts)}"
+    return f"mailto:{to}"
+
+
+def gmail_compose_url(to: str = COMRADE_EMAIL, subject: str | None = None, body: str | None = None) -> str:
+    """Build a Gmail web-compose URL."""
     params = {"view": "cm", "fs": "1", "to": to}
     if subject:
         params["su"] = subject

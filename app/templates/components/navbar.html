@@ -1,6 +1,6 @@
 {#
   navbar.html
-  Global site navbar: brand, primary links, "Coming Soon" CTA, and the
+  Global site navbar: brand, primary links, "Join Waitlist" CTA, and the
   mobile menu toggle. Link list is defined once and looped for both the
   desktop and mobile menus so it never has to be written out twice.
 #}
@@ -32,15 +32,16 @@
     </nav>
 
     <div class="comrade-navbar__actions">
-      {# waitlist_email_href comes from context_processors.py's
-         inject_waitlist_cta — the one place the recipient/subject/
-         body are defined. This is the site's only "Join Waitlist" CTA
-         (there is no separate one on the Contact page). Opens Gmail's
-         own web compose UI in a new tab with the address, subject,
-         and body already filled in, rather than a mailto: handoff
-         that silently does nothing on a visitor with no default mail
-         app registered. #}
-      {{ comrade_button("Join Waitlist", waitlist_email_href, "secondary", aria_label="Join the Comrade waitlist by email (opens Gmail in a new tab)", external=True) }}
+      {# Opens the interactive early-access waitlist modal form synced with Google Sheets #}
+      <button
+        type="button"
+        class="comrade-btn comrade-btn--secondary comrade-waitlist-trigger"
+        aria-label="Join the Comrade early-access waitlist"
+        data-open-waitlist
+      >
+        <span>Join Waitlist</span>
+        <span class="comrade-btn__icon">{{ icon("arrow-up-right") }}</span>
+      </button>
 
       <button
         type="button"
@@ -84,7 +85,15 @@
         </a>
       </nav>
       <div class="comrade-navbar__mobile-cta-wrapper">
-        {{ comrade_button("Join Waitlist", waitlist_email_href, "secondary", "comrade-navbar__mobile-cta", aria_label="Join the Comrade waitlist by email (opens Gmail in a new tab)", external=True) }}
+        <button
+          type="button"
+          class="comrade-btn comrade-btn--secondary comrade-navbar__mobile-cta comrade-waitlist-trigger"
+          aria-label="Join the Comrade early-access waitlist"
+          data-open-waitlist
+        >
+          <span>Join Waitlist</span>
+          <span class="comrade-btn__icon">{{ icon("arrow-up-right") }}</span>
+        </button>
       </div>
     </div>
   </div>

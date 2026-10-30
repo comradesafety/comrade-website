@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 
 from flask import Flask
 
-from app.email_links import COMRADE_EMAIL, gmail_compose_url
+from app.email_links import COMRADE_EMAIL, gmail_compose_url, mailto_url
 from app.social_links import COMRADE_INSTAGRAM_URL, COMRADE_LINKEDIN_URL
 
 MAIN_NAV_ITEMS = [
@@ -61,6 +61,13 @@ def register_context_processors(app: Flask) -> None:
         return {
             "waitlist_email_href": WAITLIST_EMAIL_HREF,
             "comrade_email_href": COMRADE_EMAIL_HREF,
+        }
+
+    @app.context_processor
+    def inject_email_helpers():
+        return {
+            "gmail_compose_url": gmail_compose_url,
+            "mailto_url": mailto_url,
         }
 
     @app.context_processor

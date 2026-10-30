@@ -28,7 +28,7 @@
   {{ contact_icon(member.linkedin, "linkedin", member.name ~ " on LinkedIn") }}
   {{ contact_icon(member.instagram, "instagram", member.name ~ " on Instagram") }}
   {% if member.email %}
-    {{ contact_icon("mailto:" ~ member.email, "mail", "Email " ~ member.name) }}
+    {{ contact_icon(gmail_compose_url(member.email), "mail", "Email " ~ member.name) }}
   {% endif %}
 </div>
 {%- endmacro %}

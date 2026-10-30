@@ -11,7 +11,7 @@ page needs a "coming soon" state again.
 
 from flask import Blueprint, render_template
 
-from app.email_links import COMRADE_EMAIL, gmail_compose_url
+from app.email_links import COMRADE_EMAIL, gmail_compose_url, mailto_url
 from app.social_links import COMRADE_INSTAGRAM_URL, COMRADE_LINKEDIN_URL
 from app.routes.recruitment import (
     ACK_FIELDS,
@@ -377,6 +377,7 @@ CONTACT_METHODS = [
         "value": "comradessafety@gmail.com",
         "href": gmail_compose_url(COMRADE_EMAIL),
         "external": True,
+        "copyable": True,
     },
     {
         "label": "Instagram",

@@ -28,12 +28,22 @@ class Config:
     # google-apps-script/Code.gs for the script this URL must point to.
     GOOGLE_APPS_SCRIPT_URL = os.environ.get("GOOGLE_APPS_SCRIPT_URL", "")
 
+    # The waitlist form forwards validated signups to a Google Apps Script Web App
+    # bound to a Google Sheet. Can be the same URL as GOOGLE_APPS_SCRIPT_URL or a dedicated one.
+    GOOGLE_SHEET_WAITLIST_URL = (
+        os.environ.get("GOOGLE_SHEET_WAITLIST_URL")
+        or os.environ.get("GOOGLE_APPS_SCRIPT_URL", "")
+    )
+
     # Minimum seconds between two submissions from the same IP address.
     # Simple, in-process abuse mitigation — see recruitment.py's
     # _recent_submissions for why this is intentionally not a
     # distributed/persistent rate limiter at this project's scale.
     RECRUITMENT_SUBMIT_COOLDOWN_SECONDS = int(
         os.environ.get("RECRUITMENT_SUBMIT_COOLDOWN_SECONDS", "30")
+    )
+    WAITLIST_SUBMIT_COOLDOWN_SECONDS = int(
+        os.environ.get("WAITLIST_SUBMIT_COOLDOWN_SECONDS", "15")
     )
 
     # Cookies should never be readable by JavaScript or sent cross-site.

@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+
+{% block title %}Join Waitlist | Comrade{% endblock %}
+{% block meta_description %}Join the Comrade waitlist to get early access to our personal safety technology and hardware devices designed for women.{% endblock %}
+
+{% block content %}
+<section class="comrade-waitlist-page comrade-section">
+  <div class="comrade-container comrade-waitlist-page__container">
+    <div class="comrade-waitlist-page__intro reveal-on-scroll reveal-up">
+      <span class="comrade-eyebrow">Early Access</span>
+      <h1 class="comrade-waitlist-page__heading">Be the first to experience Comrade.</h1>
+      <p class="comrade-waitlist-page__lead">
+        We're rethinking personal safety through discreet, everyday technology built to give women confidence and peace of mind. Reserve your spot for pilot rollouts and updates.
+      </p>
+    </div>
+
+    <div class="comrade-waitlist-page__card-wrapper reveal-on-scroll reveal-up">
+      <div class="comrade-waitlist-modal__dialog comrade-waitlist-page__card">
+        {# Embeds the waitlist form view directly #}
+        <div class="comrade-waitlist-modal__view comrade-waitlist-modal__form-view" id="waitlistPageFormView">
+          <form
+            class="comrade-waitlist-form"
+            id="comradeWaitlistPageForm"
+            action="{{ url_for('waitlist.submit_waitlist') }}"
+            method="POST"
+            novalidate
+          >
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <div class="comrade-waitlist-honeypot" aria-hidden="true">
+              <label for="waitlistPageHoneypot">Leave this blank</label>
+              <input
+                type="text"
+                id="waitlistPageHoneypot"
+                name="website"
+                tabindex="-1"
+                autocomplete="off"
+              >
+            </div>
+
+            <div class="comrade-waitlist-alert" id="waitlistPageAlert" role="alert" aria-live="polite"></div>
+
+            {# Full Name #}
+            <div class="comrade-waitlist-group">
+              <div class="comrade-waitlist-label-row">
+                <label class="comrade-waitlist-label" for="waitlistPageName">
+                  Full Name <span class="comrade-waitlist-req" aria-hidden="true">*</span>
+                </label>
+              </div>
+              <input
+                type="text"
+                id="waitlistPageName"
+                name="name"
+                class="comrade-waitlist-input"
+                placeholder="e.g. Aditi Sharma"
+                required
+                maxlength="150"
+                autocomplete="name"
+              >
+              <div class="comrade-waitlist-field-error" data-error-for="name"></div>
+            </div>
+
+            {# Email Address #}
+            <div class="comrade-waitlist-group">
+              <div class="comrade-waitlist-label-row">
+                <label class="comrade-waitlist-label" for="waitlistPageEmail">
+                  Email Address <span class="comrade-waitlist-req" aria-hidden="true">*</span>
+                </label>
+              </div>
+              <input
+                type="email"
+                id="waitlistPageEmail"
+                name="email"
+                class="comrade-waitlist-input"
+                placeholder="name@example.com"
+                required
+                maxlength="200"
+                autocomplete="email"
+              >
+              <div class="comrade-waitlist-field-error" data-error-for="email"></div>
+            </div>
+
+            {# Phone Number (Optional) #}
+            <div class="comrade-waitlist-group">
+              <div class="comrade-waitlist-label-row">
+                <label class="comrade-waitlist-label" for="waitlistPagePhone">
+                  Phone Number
+                </label>
+                <span class="comrade-waitlist-opt">Optional</span>
+              </div>
+              <input
+                type="tel"
+                id="waitlistPagePhone"
+                name="phone"
+                class="comrade-waitlist-input"
+                placeholder="+91 98765 43210"
+                maxlength="30"
+                autocomplete="tel"
+              >
+              <div class="comrade-waitlist-field-error" data-error-for="phone"></div>
+            </div>
+
+            {# Pre-existing & Editable Message #}
+            <div class="comrade-waitlist-group">
+              <div class="comrade-waitlist-label-row">
+                <label class="comrade-waitlist-label" for="waitlistPageMessage">
+                  Message
+                </label>
+                <span class="comrade-waitlist-opt">Editable</span>
+              </div>
+              <textarea
+                id="waitlistPageMessage"
+                name="message"
+                class="comrade-waitlist-textarea"
+                rows="3"
+                maxlength="2000"
+              >{{ default_message }}</textarea>
+              <div class="comrade-waitlist-field-error" data-error-for="message"></div>
+            </div>
+
+            <div class="comrade-waitlist-actions">
+              <button
+                type="submit"
+                class="comrade-btn comrade-btn--primary comrade-waitlist-submit-btn"
+                id="waitlistPageSubmitBtn"
+              >
+                <span class="comrade-waitlist-submit-btn__text">Join Waitlist</span>
+                <span class="comrade-btn__icon comrade-waitlist-submit-btn__icon">
+                  {% from "macros/icons.html" import icon %}
+                  {{ icon("arrow-up-right") }}
+                </span>
+                <span class="comrade-waitlist-spinner" aria-hidden="true"></span>
+              </button>
+              <p class="comrade-waitlist-note">
+                <span class="comrade-waitlist-note__icon">
+                  {% from "macros/icons.html" import icon %}
+                  {{ icon("safety") }}
+                </span>
+                <span>Zero spam. Only essential updates on our hardware release.</span>
+              </p>
+            </div>
+          </form>
+        </div>
+
+        {# Success view #}
+        <div class="comrade-waitlist-modal__view comrade-waitlist-modal__success-view" id="waitlistPageSuccessView" hidden>
+          <div class="comrade-waitlist-success__icon" aria-hidden="true">
+            {% from "macros/icons.html" import icon %}
+            {{ icon("check") }}
+          </div>
+          <h2 class="comrade-waitlist-success__title">You're on the list!</h2>
+          <p class="comrade-waitlist-success__desc">
+            Thank you for joining our early-access circle. We've recorded your details and will keep you updated as our personal safety hardware develops.
+          </p>
+          <div class="comrade-waitlist-success__actions">
+            <a href="{{ url_for('home.index') }}" class="comrade-btn comrade-btn--primary">
+              <span>Back to Home</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
