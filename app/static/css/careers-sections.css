@@ -23,6 +23,73 @@
   max-width: 780px;
 }
 
+/* ---- Current Opening Header & Role Switcher ---- */
+.comrade-careers-opening__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--comrade-space-md);
+  margin-bottom: var(--comrade-space-lg);
+  padding-bottom: var(--comrade-space-sm);
+  border-bottom: 1px solid var(--comrade-border);
+}
+
+.comrade-careers-opening__header .comrade-eyebrow {
+  margin: 0;
+}
+
+.comrade-careers-roles {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--comrade-space-xs);
+  padding: 4px;
+  background-color: var(--comrade-surface);
+  border: 1px solid var(--comrade-border);
+  border-radius: var(--comrade-radius-pill);
+  margin: 0;
+  box-shadow: 0 2px 8px var(--comrade-shadow-soft);
+}
+
+.comrade-careers-role-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 1.15rem;
+  border-radius: var(--comrade-radius-pill);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--comrade-text-muted);
+  text-decoration: none;
+  transition: all var(--comrade-transition-fast);
+}
+
+.comrade-careers-role-btn:hover {
+  color: var(--comrade-text);
+  background-color: var(--comrade-surface-soft);
+}
+
+.comrade-careers-role-btn.is-active {
+  background-color: var(--comrade-primary);
+  color: var(--comrade-text-on-primary);
+  box-shadow: 0 2px 6px var(--comrade-shadow);
+}
+
+.comrade-careers-role-btn__badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--comrade-radius-pill);
+  background-color: var(--comrade-surface-deep);
+  color: var(--comrade-text-muted);
+}
+
+.comrade-careers-role-btn.is-active .comrade-careers-role-btn__badge {
+  background-color: rgba(255, 255, 255, 0.22);
+  color: var(--comrade-text-on-primary);
+}
+
 .comrade-careers-opening__title {
   margin-top: var(--comrade-space-xs);
   font-size: clamp(1.9rem, 3.6vw, 2.75rem);
@@ -75,6 +142,10 @@
    title/chips above it by inheriting normal block flow — no text-align
    override here on purpose. */
 .comrade-careers-opening__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--comrade-space-sm);
   margin-top: 1.75rem;
 }
 

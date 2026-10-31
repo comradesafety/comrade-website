@@ -9,7 +9,7 @@ either way) are kept in place, ready to include as-is the moment a new
 page needs a "coming soon" state again.
 """
 
-from flask import Blueprint, render_template
+from flask import Blueprint, redirect, render_template, url_for
 
 from app.email_links import COMRADE_EMAIL, gmail_compose_url, mailto_url
 from app.social_links import COMRADE_INSTAGRAM_URL, COMRADE_LINKEDIN_URL
@@ -23,6 +23,14 @@ from app.routes.recruitment import (
     ROLE_STAGE,
     ROLE_TITLE,
     ROLE_TYPE,
+    GRAPHICS_ROLE_TITLE,
+    GRAPHICS_OPEN_POSITIONS,
+    GRAPHICS_ROLE_TYPE,
+    GRAPHICS_ROLE_FOCUS,
+    GRAPHICS_ROLE_AREA,
+    GRAPHICS_ROLE_STAGE,
+    GRAPHICS_FORM_STEPS,
+    GRAPHICS_ACK_FIELDS,
 )
 
 pages_bp = Blueprint("pages", __name__)
@@ -444,6 +452,7 @@ CAREERS_OPENING = {
         "embedded systems, and hardware-software integration."
     ),
     "meta": [OPEN_POSITIONS, ROLE_TYPE, ROLE_FOCUS, ROLE_AREA, ROLE_STAGE],
+    "jd_url": "https://docs.google.com/document/d/14JHCBMw0ybz94NGcm1gBDsY5b5-ZDYnF97cYnwnDbvo/edit?usp=sharing",
 }
 
 CAREERS_FOCUS = [
@@ -550,10 +559,137 @@ CAREERS_CTA = {
 }
 
 
+GRAPHICS_HERO = {
+    "eyebrow": "Careers · Creative & Design",
+    "headline": "Shape the visual voice of safety technology.",
+    "description": (
+        "We're building safety products that integrate naturally into everyday life. "
+        "We're looking for a visual storyteller who can translate our mission into "
+        "compelling graphics, brand identity, social campaigns, and digital experiences."
+    ),
+}
+
+GRAPHICS_OPENING = {
+    "role_title": GRAPHICS_ROLE_TITLE,
+    "description": (
+        "We're looking for a creative graphic designer who can craft high-impact "
+        "visuals, branding assets, campaign creatives, and product concepts that "
+        "communicate protection with confidence and clarity."
+    ),
+    "meta": [
+        GRAPHICS_OPEN_POSITIONS,
+        GRAPHICS_ROLE_TYPE,
+        GRAPHICS_ROLE_FOCUS,
+        GRAPHICS_ROLE_AREA,
+        GRAPHICS_ROLE_STAGE,
+    ],
+    "jd_url": "https://docs.google.com/document/d/1bzcX_ZgnqtAwYHok5sILSHOUltvwjC1AhGfOUQn7Gd0/edit?usp=sharing",
+}
+
+GRAPHICS_FOCUS = [
+    {
+        "icon": "eye",
+        "title": "Brand & Visual Identity",
+        "description": "Crafting consistent brand guidelines, color palettes, typography, and iconography.",
+    },
+    {
+        "icon": "share",
+        "title": "Social & Digital Campaigns",
+        "description": "Designing high-engagement posts, carousels, infographics, and launch teasers.",
+    },
+    {
+        "icon": "innovation",
+        "title": "Product & Concept Visuals",
+        "description": "Creating 2D/3D concept graphics and explainer visuals that illustrate how Comrade works.",
+    },
+    {
+        "icon": "layers",
+        "title": "Web & UI Graphics",
+        "description": "Designing banners, vector illustrations, and aesthetic assets for web and mobile.",
+    },
+    {
+        "icon": "package",
+        "title": "Packaging & Print Collateral",
+        "description": "Designing physical collateral, stickers, presentation decks, and prototype packaging.",
+    },
+    {
+        "icon": "strength",
+        "title": "Motion & Video (Bonus)",
+        "description": "Creating short product animations, reels, and transition graphics.",
+    },
+]
+
+GRAPHICS_WORKFLOW = [
+    {"number": "01", "title": "Brief", "description": "Understand the core message, target audience, and emotional tone."},
+    {"number": "02", "title": "Research", "description": "Explore moodboards, references, typography, and visual aesthetics."},
+    {"number": "03", "title": "Concept", "description": "Draft rough layouts, composition sketches, and color directions."},
+    {"number": "04", "title": "Design", "description": "Craft vector assets and high-fidelity graphics in Figma, Illustrator, or Photoshop."},
+    {"number": "05", "title": "Review", "description": "Iterate based on team feedback, legibility, and brand alignment."},
+    {"number": "06", "title": "Deliver", "description": "Export clean, production-ready assets in optimized formats."},
+]
+
+GRAPHICS_TRAITS = [
+    "Visual Storyteller",
+    "Detail-Oriented",
+    "Creative",
+    "Typography-Focused",
+    "Iterative",
+    "Collaborative",
+    "Curious",
+    "Empathetic",
+]
+
+GRAPHICS_EXPECTATIONS = {
+    "core": [
+        "Proficiency in Figma, Adobe Illustrator, Photoshop, or advanced Canva",
+        "Strong understanding of typography, color harmony, layout, and visual hierarchy",
+        "Has a portfolio, Google Drive, or Canva collection of past visual work to share",
+        "Open to creative feedback and eager to iterate quickly",
+    ],
+    "preferred": [
+        "Experience creating social media graphics or brand identity systems",
+        "Familiarity with motion design, video editing, or 3D rendering (Blender)",
+        "Basic understanding of UI/UX design or web aesthetics",
+        "A genuine passion for women's safety and mission-driven design",
+    ],
+}
+
+GRAPHICS_DURATION = "Based on mutual discussion"
+
+GRAPHICS_CONFIDENTIALITY = (
+    "Selected designers may receive access to unreleased product designs and "
+    "branding concepts as part of the creative process."
+)
+
+GRAPHICS_SELECTION = [
+    {"number": "01", "title": "Application & Portfolio", "description": "Submit your work via the application form below."},
+    {"number": "02", "title": "Portfolio Review", "description": "We review your design aesthetic, originality, and past projects."},
+    {"number": "03", "title": "Creative Discussion", "description": "Shortlisted applicants are invited for a conversation / design walk-through."},
+    {"number": "04", "title": "Selection", "description": "We confirm the designers joining the team."},
+    {"number": "05", "title": "Begin Creating", "description": "Onboarding, and your first creative briefs begin."},
+]
+
+GRAPHICS_CTA = {
+    "heading": "Think you can design with us?",
+    "description": (
+        "Share your portfolio, show us what inspires you, and tell us how "
+        "you'd bring Comrade's mission to life visually."
+    ),
+}
+
+
 @pages_bp.route("/careers", methods=["GET"])
 def careers():
+    return redirect(url_for("pages.careers_hardware"))
+
+
+@pages_bp.route("/careers/electronics-hardware-intern", methods=["GET"])
+def careers_hardware():
     return render_template(
         "pages/careers.html",
+        active_role="hardware",
+        page_title="Electronics & Hardware Intern | Careers | Comrade",
+        page_meta_description="Join Comrade's product development team as an Electronics & Hardware Intern and help build technology for real-world personal safety.",
         hero=CAREERS_HERO,
         opening=CAREERS_OPENING,
         focus=CAREERS_FOCUS,
@@ -564,9 +700,38 @@ def careers():
         confidentiality=CAREERS_CONFIDENTIALITY,
         selection=CAREERS_SELECTION,
         cta=CAREERS_CTA,
-        # Recruitment form context, reused as-is so the embedded
-        # application below never becomes a second copy of it.
         steps=FORM_STEPS,
         ack_fields=ACK_FIELDS,
         honeypot_field=HONEYPOT_FIELD,
+        submit_url=url_for("recruitment.submit"),
+        autosave_key="comrade_recruitment_hardware_autosave",
+        ack_unpaid_text="I understand that this is currently an unpaid internship focused on hands-on hardware and prototype development.",
+        success_message="Thanks for your interest in building with Comrade. We're reviewing a small number of applications for this Electronics & Hardware Internship. If your profile matches what we're looking for, we'll be in touch.",
+    )
+
+
+@pages_bp.route("/careers/graphic-designer", methods=["GET"])
+def careers_graphics():
+    return render_template(
+        "pages/careers.html",
+        active_role="graphics",
+        page_title="Graphic Designer Intern | Careers | Comrade",
+        page_meta_description="Join Comrade's creative team as a Graphic Designer Intern and help shape the visual identity of personal safety technology.",
+        hero=GRAPHICS_HERO,
+        opening=GRAPHICS_OPENING,
+        focus=GRAPHICS_FOCUS,
+        workflow=GRAPHICS_WORKFLOW,
+        traits=GRAPHICS_TRAITS,
+        expectations=GRAPHICS_EXPECTATIONS,
+        duration=GRAPHICS_DURATION,
+        confidentiality=GRAPHICS_CONFIDENTIALITY,
+        selection=GRAPHICS_SELECTION,
+        cta=GRAPHICS_CTA,
+        steps=GRAPHICS_FORM_STEPS,
+        ack_fields=GRAPHICS_ACK_FIELDS,
+        honeypot_field=HONEYPOT_FIELD,
+        submit_url=url_for("recruitment.submit_graphics"),
+        autosave_key="comrade_recruitment_graphics_autosave",
+        ack_unpaid_text="I understand that this is currently an unpaid internship focused on hands-on design and brand development.",
+        success_message="Thanks for your interest in designing with Comrade. We're reviewing applications for this Graphic Designer Internship. If your profile and portfolio match what we're looking for, we'll be in touch.",
     )

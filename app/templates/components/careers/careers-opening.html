@@ -1,28 +1,40 @@
 {#
   careers-opening.html
-  The single opening currently live: role identity, one sentence, and
-  compact metadata chips (never giant cards, per the Careers brief).
-  This is the one place the role's headline facts (positions, type,
-  focus, area) appear — nowhere else on the page restates them. All
-  role identity fields come from ROLE_* in routes/recruitment.py via
-  CAREERS_OPENING (routes/pages.py) — never re-typed here.
-
-  "Read Full Job Description" links out to the existing canonical JD
-  document rather than reproducing it on-page — the point of that CTA
-  is more detail than belongs in this compact section, not a second
-  on-site copy of the role. Built by hand rather than via
-  macros/buttons.html's comrade_button, since that macro has no
-  target/rel parameters and this is the one external (opens a new tab)
-  link among this page's CTAs — same target="_blank" rel="noopener
-  noreferrer" treatment footer.html's Instagram link already uses for
-  the same reason.
+  The active opening view: role switcher tabs, role identity, one sentence,
+  compact metadata chips, and actions.
+  All role identity fields come from routes/recruitment.py via CAREERS_OPENING
+  or GRAPHICS_OPENING (routes/pages.py) — never hardcoded here.
 #}
 {% from "macros/icons.html" import icon %}
 
 <section class="comrade-careers-opening comrade-section" id="current-opening">
   <div class="comrade-container">
     <div class="comrade-careers-opening__inner reveal-on-scroll reveal-up">
-      <p class="comrade-eyebrow">Current opening</p>
+      <div class="comrade-careers-opening__header">
+        <p class="comrade-eyebrow">Current openings</p>
+
+        <div class="comrade-careers-roles" role="tablist" aria-label="Open Positions">
+        <a
+          href="{{ url_for('pages.careers_hardware') }}#current-opening"
+          class="comrade-careers-role-btn{% if active_role == 'hardware' %} is-active{% endif %}"
+          role="tab"
+          aria-selected="{{ 'true' if active_role == 'hardware' else 'false' }}"
+        >
+          <span class="comrade-careers-role-btn__title">Electronics &amp; Hardware</span>
+          <span class="comrade-careers-role-btn__badge">Hardware</span>
+        </a>
+        <a
+          href="{{ url_for('pages.careers_graphics') }}#current-opening"
+          class="comrade-careers-role-btn{% if active_role == 'graphics' %} is-active{% endif %}"
+          role="tab"
+          aria-selected="{{ 'true' if active_role == 'graphics' else 'false' }}"
+        >
+          <span class="comrade-careers-role-btn__title">Graphic Designer</span>
+          <span class="comrade-careers-role-btn__badge">Design</span>
+        </a>
+        </div>
+      </div>
+
       <h2 class="comrade-careers-opening__title">{{ opening.role_title }}</h2>
       <p class="comrade-careers-opening__description">{{ opening.description }}</p>
 
@@ -33,13 +45,19 @@
       </div>
 
       <div class="comrade-careers-opening__actions">
+        {% if opening.jd_url %}
         <a
-          href="https://docs.google.com/document/d/14JHCBMw0ybz94NGcm1gBDsY5b5-ZDYnF97cYnwnDbvo/edit?usp=sharing"
+          href="{{ opening.jd_url }}"
           class="comrade-btn comrade-btn--secondary"
           target="_blank"
           rel="noopener noreferrer"
         >
           <span>Read Full Job Description</span>
+          <span class="comrade-btn__icon">{{ icon("arrow-up-right") }}</span>
+        </a>
+        {% endif %}
+        <a href="#application" class="comrade-btn comrade-btn--primary">
+          <span>Apply for this Role</span>
           <span class="comrade-btn__icon">{{ icon("arrow-up-right") }}</span>
         </a>
       </div>

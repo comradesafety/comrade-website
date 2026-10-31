@@ -98,7 +98,7 @@
 {%- endmacro %}
 
 {% set ack_copy = {
-  "unpaid_ack": "I understand that this is currently an unpaid internship focused on hands-on hardware and prototype development.",
+  "unpaid_ack": ack_unpaid_text | default("I understand that this is currently an unpaid internship focused on hands-on hardware and prototype development."),
   "confidentiality_ack": "I understand that information shared with selected candidates during the project may be confidential, and I agree not to publicly disclose unreleased product or technical information without permission from the Comrade team.",
   "privacy_ack": "I agree that my submitted data will be used solely for recruitment evaluation and will be stored securely.",
 } %}
@@ -115,7 +115,8 @@
     <form
       class="comrade-recruitment-form"
       data-recruitment-form
-      data-submit-url="{{ url_for('recruitment.submit') }}"
+      data-submit-url="{{ submit_url | default(url_for('recruitment.submit')) }}"
+      data-autosave-key="{{ autosave_key | default('comrade_recruitment_autosave') }}"
       novalidate
     >
       {# Honeypot — see HONEYPOT_FIELD in routes/recruitment.py. Visually
@@ -195,10 +196,7 @@
       <span class="comrade-recruitment-success__icon">{{ icon("safety") }}</span>
       <h2 class="comrade-recruitment-success__title">Submitted</h2>
       <p class="comrade-recruitment-success__message">
-        Thanks for your interest in building with Comrade. We're reviewing
-        a small number of applications for this Electronics & Hardware
-        Internship. If your profile matches what we're looking for,
-        we'll be in touch.
+        {{ success_message | default("Thanks for your interest in building with Comrade. We're reviewing a small number of applications for this Electronics & Hardware Internship. If your profile matches what we're looking for, we'll be in touch.") }}
       </p>
     </div>
   </div>

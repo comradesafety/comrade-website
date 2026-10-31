@@ -26,7 +26,9 @@ const CHECKBOX_GROUP_NAMES = [
   "lab_equipment",
   "embedded_languages",
   "communication_protocols",
-  "documentation_approach"
+  "documentation_approach",
+  "design_tools",
+  "design_strengths"
 ];
 const ACK_NAMES = ["unpaid_ack", "confidentiality_ack", "privacy_ack"];
 
@@ -55,7 +57,7 @@ export function initializeRecruitmentForm() {
 
   let currentIndex = 0;
   let isSubmitting = false;
-  const AUTOSAVE_KEY = 'comrade_recruitment_autosave';
+  const AUTOSAVE_KEY = form.dataset.autosaveKey || 'comrade_recruitment_autosave';
 
   function prefersReducedMotion() {
     return window.matchMedia("(prefers-reduced-motion: reduce)").matches;

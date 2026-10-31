@@ -13,6 +13,7 @@
 const CONFIG = {
   RECRUITER_EMAIL: 'comradessafety@gmail.com',
   SHEET_NAME: 'Applications V2',
+  GRAPHICS_SHEET_NAME: 'Graphic Designer Applications',
   SHEET_URL: 'https://docs.google.com/spreadsheets/d/170WO1XPcEEXkSPNKL3KclHRNCul_yrUyrmjwzd6PO-A/edit?usp=sharing',
   LOGO_FILE_ID: '1k4nlQjQHyHGO2o2G9B9Bhlv7NYk-NX7Z'
 };
@@ -45,6 +46,32 @@ const HEADER_ROW = [
   "Reviewer Notes",
 ];
 
+const GRAPHICS_HEADER_ROW = [
+  "Timestamp",
+  "Full Name",
+  "Email",
+  "Phone",
+  "College",
+  "Degree",
+  "Primary Tools",
+  "Design Strengths",
+  "Proficiency Level",
+  "Work Sample Link",
+  "Portfolio Link",
+  "LinkedIn Profile",
+  "Instagram / Social",
+  "Challenging Project",
+  "Weekly Availability",
+  "Commitment Duration",
+  "Working Mode",
+  "Motivation for Comrade",
+  "Unpaid Internship Acknowledged",
+  "Confidentiality Acknowledged",
+  "Privacy Acknowledged",
+  "Status",
+  "Reviewer Notes",
+];
+
 const STATUS_OPTIONS = [
   "New",
   "Under Review",
@@ -62,6 +89,11 @@ function doPost(e) {
     // Support waitlist submissions
     if (body && body.type === "waitlist") {
       return handleWaitlistSubmission(body);
+    }
+
+    // Support graphic designer submissions
+    if (body && body.type === "graphic_designer") {
+      return handleGraphicDesignerSubmission(body);
     }
 
     const row = body && body.row;
@@ -486,4 +518,241 @@ function handleWaitlistSubmission(body) {
   }
 
   return jsonResponse({ success: true, message: "Waitlist entry recorded." });
+}
+
+
+// ============================================================================
+// GRAPHIC DESIGNER HANDLERS
+// ============================================================================
+
+function handleGraphicDesignerSubmission(body) {
+  const row = body && body.row;
+
+  if (!Array.isArray(row) || row.length !== GRAPHICS_HEADER_ROW.length - 3) {
+    return jsonResponse({ success: false, error: "Malformed graphic designer submission." });
+  }
+
+  const sheet = getOrCreateGraphicsSheet();
+  const timestamp = new Date();
+
+  // 1. Write to Sheet FIRST
+  try {
+    sheet.appendRow([timestamp, ...row, "New", ""]);
+  } catch (sheetError) {
+    console.error("Failed to append row to graphic designer sheet:", sheetError);
+    return jsonResponse({ success: false, error: "Could not process submission." });
+  }
+
+  // 2. Prepare Email Data
+  const data = graphicsRowToObject(row);
+
+  // 3. Send Recruiter Notification
+  try {
+    sendGraphicsRecruiterEmail(data);
+  } catch (emailError) {
+    console.error("Failed to send graphics recruiter email:", emailError);
+  }
+
+  // 4. Send Applicant Confirmation
+  try {
+    sendGraphicsApplicantEmail(data);
+  } catch (emailError) {
+    console.error("Failed to send graphics applicant email:", emailError);
+  }
+
+  return jsonResponse({ success: true });
+}
+
+function getOrCreateGraphicsSheet() {
+  const spreadsheet = SpreadsheetApp.getActiveSpreadsheet();
+  const sheetName = CONFIG.GRAPHICS_SHEET_NAME || "Graphic Designer Applications";
+  let sheet = spreadsheet.getSheetByName(sheetName);
+
+  if (!sheet) {
+    sheet = spreadsheet.insertSheet(sheetName);
+  }
+
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(GRAPHICS_HEADER_ROW);
+    const headerRange = sheet.getRange(1, 1, 1, GRAPHICS_HEADER_ROW.length);
+    headerRange.setBackground("#970747");
+    headerRange.setFontColor("#FFFFFF");
+    headerRange.setFontWeight("bold");
+    sheet.setFrozenRows(1);
+    sheet.setColumnWidth(1, 160); // Timestamp
+    sheet.setColumnWidth(2, 180); // Name
+    sheet.setColumnWidth(3, 200); // Email
+    sheet.setColumnWidth(4, 150); // Phone
+    sheet.setColumnWidth(10, 320); // Portfolio Link
+    sheet.setColumnWidth(13, 300); // Project
+    sheet.setColumnWidth(17, 300); // Motivation
+  }
+
+  return sheet;
+}
+
+function graphicsRowToObject(rowArray) {
+  const data = {};
+  for (let i = 0; i < rowArray.length; i++) {
+    // GRAPHICS_HEADER_ROW index 0 is Timestamp, so mapping starts at 1
+    data[GRAPHICS_HEADER_ROW[i + 1]] = rowArray[i];
+  }
+  return data;
+}
+
+function sendGraphicsRecruiterEmail(data) {
+  const applicantName = data["Full Name"] || "Applicant";
+  const subject = `New Graphic Designer Internship Application · ${applicantName}`;
+  const htmlBody = buildGraphicsRecruiterHtml(data);
+  const plainText = `New Comrade Graphic Designer Internship application.
+
+Name: ${applicantName}
+Email: ${data["Email"] || ""}
+Work Sample: ${data["Work Sample Link"] || ""}
+Portfolio: ${data["Portfolio Link"] || ""}
+
+The complete application has been added to the Graphic Designer Applications sheet tab.`;
+
+  const options = { name: "Comrade Recruitment", htmlBody: htmlBody };
+
+  if (CONFIG.RECRUITER_EMAIL !== 'REPLACE_WITH_RECRUITER_EMAIL@example.com') {
+    MailApp.sendEmail(CONFIG.RECRUITER_EMAIL, subject, plainText, options);
+  }
+}
+
+function sendGraphicsApplicantEmail(data) {
+  const applicantEmail = data["Email"];
+  if (!applicantEmail) return;
+
+  const subject = "Application Received · Comrade Graphic Design Internship";
+  const htmlBody = buildGraphicsApplicantHtml(data);
+  const plainText = `Hi ${data["Full Name"] || ""},
+
+We've received your application and portfolio for the Comrade Graphic Designer Internship.
+
+We're reviewing portfolios and visual submissions and will be in touch if your creative style and profile match our requirements.
+
+Thank you,
+Comrade`;
+
+  const options = { name: "Comrade", htmlBody: htmlBody };
+
+  MailApp.sendEmail(applicantEmail, subject, plainText, options);
+}
+
+function buildGraphicsRecruiterHtml(data) {
+  const name = escapeHtml(data["Full Name"]);
+  const email = escapeHtml(data["Email"]);
+  const college = escapeHtml(data["College"]);
+  const background = escapeHtml(data["Degree"]);
+  const availability = escapeHtml(data["Weekly Availability"]);
+  const workLink = safeLink(data["Work Sample Link"], data["Work Sample Link"]);
+  const portfolioLink = safeLink(data["Portfolio Link"], data["Portfolio Link"]);
+  const tools = escapeHtml(data["Primary Tools"]);
+  const strengths = escapeHtml(data["Design Strengths"]);
+  const experience = escapeHtml(data["Proficiency Level"]);
+
+  return `<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Graphic Designer Application</title>
+</head>
+<body style="margin: 0; padding: 0; background-color: #ffffff; font-family: 'Plus Jakarta Sans', Helvetica, Arial, sans-serif; color: #221a18; line-height: 1.6;">
+  <table border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #ffffff;">
+    <tr>
+      <td align="center" style="padding: 40px 20px;">
+        <table width="100%" border="0" cellpadding="0" cellspacing="0" style="width: 100%; max-width: 680px; margin: 0 auto; background-color: #f9eee2; border: 1px solid #e9dccb; border-radius: 12px; padding: 32px 48px;">
+          <tr>
+            <td>
+              <table width="100%" border="0" cellpadding="0" cellspacing="0" style="margin-bottom: 24px; border-bottom: 1px solid #e9dccb; padding-bottom: 16px;">
+                <tr>
+                  <td align="left">
+                    <img src="https://lh3.googleusercontent.com/d/1GaKkypfyphEVWG0B7DMoP9wOVrnMzSf3" alt="Comrade Logo" style="display: block; width: 100px; height: auto;">
+                  </td>
+                  <td align="right" style="font-size: 10px; font-weight: 700; color: #970747; letter-spacing: 1.5px; text-transform: uppercase;">
+                    COMRADE CAREERS<br>
+                    <span style="color: #6f6460; font-weight: 600;">NEW APPLICATION<br>Graphic Designer Intern</span>
+                  </td>
+                </tr>
+              </table>
+              <h1 style="font-size: 26px; font-weight: 600; color: #221a18; margin: 0 0 8px 0;">New Graphic Designer Application</h1>
+              <p style="margin: 0 0 24px 0; font-size: 16px; color: #6f6460;">A new creative application has been submitted by <strong style="color: #221a18;">${name}</strong>.</p>
+              
+              <div style="background-color: #ffffff; border: 1px solid #e9dccb; border-radius: 8px; padding: 20px; margin-bottom: 24px;">
+                <h2 style="font-size: 12px; font-weight: 700; letter-spacing: 1.2px; color: #970747; margin: 0 0 16px 0; text-transform: uppercase;">Creative Work & Portfolio</h2>
+                <p style="margin: 0 0 8px 0;"><strong>Work Sample Link (Mandatory):</strong> ${workLink}</p>
+                <p style="margin: 0 0 8px 0;"><strong>Portfolio Link (Optional):</strong> ${portfolioLink || 'None provided'}</p>
+                <p style="margin: 0 0 8px 0;"><strong>Primary Tools:</strong> ${tools}</p>
+                <p style="margin: 0 0 8px 0;"><strong>Core Strengths:</strong> ${strengths}</p>
+                <p style="margin: 0 0 8px 0;"><strong>Experience Level:</strong> ${experience}</p>
+              </div>
+
+              <div style="background-color: #ffffff; border: 1px solid #e9dccb; border-radius: 8px; padding: 20px; margin-bottom: 24px;">
+                <h2 style="font-size: 12px; font-weight: 700; letter-spacing: 1.2px; color: #6f6460; margin: 0 0 16px 0; text-transform: uppercase;">Candidate Details</h2>
+                <p style="margin: 0 0 8px 0;"><strong>Email:</strong> ${safeLink('mailto:' + email, email)}</p>
+                <p style="margin: 0 0 8px 0;"><strong>Phone:</strong> ${escapeHtml(data["Phone"])}</p>
+                <p style="margin: 0 0 8px 0;"><strong>College:</strong> ${college}</p>
+                <p style="margin: 0 0 8px 0;"><strong>Program / Degree:</strong> ${background}</p>
+                <p style="margin: 0 0 8px 0;"><strong>Weekly Availability:</strong> ${availability} hrs/week</p>
+                <p style="margin: 0 0 8px 0;"><strong>Duration:</strong> ${escapeHtml(data["Commitment Duration"])}</p>
+                <p style="margin: 0 0 8px 0;"><strong>Working Mode:</strong> ${escapeHtml(data["Working Mode"])}</p>
+              </div>
+
+              <div style="background-color: #ffffff; border: 1px solid #e9dccb; border-radius: 8px; padding: 20px; margin-bottom: 24px;">
+                <h2 style="font-size: 12px; font-weight: 700; letter-spacing: 1.2px; color: #6f6460; margin: 0 0 12px 0; text-transform: uppercase;">Challenging Project</h2>
+                <p style="margin: 0; font-size: 14px; color: #221a18; white-space: pre-wrap;">${escapeHtml(data["Challenging Project"])}</p>
+              </div>
+
+              <div style="background-color: #ffffff; border: 1px solid #e9dccb; border-radius: 8px; padding: 20px; margin-bottom: 24px;">
+                <h2 style="font-size: 12px; font-weight: 700; letter-spacing: 1.2px; color: #6f6460; margin: 0 0 12px 0; text-transform: uppercase;">Motivation for Comrade</h2>
+                <p style="margin: 0; font-size: 14px; color: #221a18; white-space: pre-wrap;">${escapeHtml(data["Motivation for Comrade"])}</p>
+              </div>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`;
+}
+
+function buildGraphicsApplicantHtml(data) {
+  const name = escapeHtml(data["Full Name"]);
+  return `<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Application Received</title>
+</head>
+<body style="margin: 0; padding: 0; background-color: #ffffff; font-family: 'Plus Jakarta Sans', Helvetica, Arial, sans-serif; color: #221a18; line-height: 1.6;">
+  <table border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #ffffff;">
+    <tr>
+      <td align="center" style="padding: 40px 20px;">
+        <table width="100%" border="0" cellpadding="0" cellspacing="0" style="width: 100%; max-width: 600px; margin: 0 auto; background-color: #f9eee2; border: 1px solid #e9dccb; border-radius: 12px; padding: 32px 40px;">
+          <tr>
+            <td>
+              <table width="100%" border="0" cellpadding="0" cellspacing="0" style="margin-bottom: 24px;">
+                <tr>
+                  <td align="left">
+                    <img src="https://lh3.googleusercontent.com/d/1GaKkypfyphEVWG0B7DMoP9wOVrnMzSf3" alt="Comrade Logo" style="display: block; width: 100px; height: auto;">
+                  </td>
+                </tr>
+              </table>
+              <h1 style="font-size: 24px; font-weight: 700; color: #221a18; margin: 0 0 12px 0;">We've received your application.</h1>
+              <p style="margin: 0 0 16px 0; font-size: 15px; color: #6f6460;">Hi ${name},</p>
+              <p style="margin: 0 0 16px 0; font-size: 15px; color: #6f6460; line-height: 1.6;">Thank you for your interest in joining Comrade as a <strong>Graphic Designer Intern</strong>. We've received your details and portfolio link.</p>
+              <p style="margin: 0 0 24px 0; font-size: 15px; color: #6f6460; line-height: 1.6;">Our team carefully reviews each portfolio and project submission. If your creative background and aesthetic align with what we're looking for, we will reach out to schedule an introductory discussion.</p>
+              <p style="margin: 0; font-size: 15px; color: #221a18;">Warm regards,<br><strong>Team Comrade</strong></p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`;
 }
