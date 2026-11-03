@@ -33,9 +33,11 @@
     </div>
 
     <p class="comrade-process__note reveal-on-scroll reveal-up">
+      {% if duration %}
       <span class="comrade-process__note-label">Internship</span>
       <span class="comrade-process__note-duration">{{ duration }}</span>
       <span class="comrade-process__note-divider" aria-hidden="true">&middot;</span>
+      {% endif %}
       <span class="comrade-process__note-confidentiality">{{ confidentiality }}</span>
     </p>
 

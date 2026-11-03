@@ -25,7 +25,6 @@ from app.routes.recruitment import (
     ROLE_TYPE,
     GRAPHICS_ROLE_TITLE,
     GRAPHICS_OPEN_POSITIONS,
-    GRAPHICS_ROLE_TYPE,
     GRAPHICS_ROLE_FOCUS,
     GRAPHICS_ROLE_AREA,
     GRAPHICS_ROLE_STAGE,
@@ -578,7 +577,6 @@ GRAPHICS_OPENING = {
     ),
     "meta": [
         GRAPHICS_OPEN_POSITIONS,
-        GRAPHICS_ROLE_TYPE,
         GRAPHICS_ROLE_FOCUS,
         GRAPHICS_ROLE_AREA,
         GRAPHICS_ROLE_STAGE,
@@ -603,19 +601,9 @@ GRAPHICS_FOCUS = [
         "description": "Creating 2D/3D concept graphics and explainer visuals that illustrate how Comrade works.",
     },
     {
-        "icon": "layers",
-        "title": "Web & UI Graphics",
-        "description": "Designing banners, vector illustrations, and aesthetic assets for web and mobile.",
-    },
-    {
         "icon": "package",
-        "title": "Packaging & Print Collateral",
+        "title": "Packaging & Print Design",
         "description": "Designing physical collateral, stickers, presentation decks, and prototype packaging.",
-    },
-    {
-        "icon": "strength",
-        "title": "Motion & Video (Bonus)",
-        "description": "Creating short product animations, reels, and transition graphics.",
     },
 ]
 
@@ -654,7 +642,7 @@ GRAPHICS_EXPECTATIONS = {
     ],
 }
 
-GRAPHICS_DURATION = "Based on mutual discussion"
+GRAPHICS_DURATION = None
 
 GRAPHICS_CONFIDENTIALITY = (
     "Selected designers may receive access to unreleased product designs and "
