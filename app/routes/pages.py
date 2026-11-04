@@ -345,6 +345,15 @@ def vision():
     )
 
 
+@pages_bp.route("/privacy", methods=["GET"])
+def privacy():
+    return render_template(
+        "pages/privacy.html",
+        contact_email=COMRADE_EMAIL,
+        contact_href=mailto_url(subject="Privacy enquiry"),
+    )
+
+
 @pages_bp.route("/products", methods=["GET"])
 def products():
     return render_template(

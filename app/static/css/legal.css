@@ -1,0 +1,52 @@
+/* Legal pages (Privacy Policy) — tokens only, light theme. */
+.comrade-legal {
+  padding-top: calc(var(--comrade-navbar-height) + var(--comrade-space-xl));
+  padding-bottom: var(--comrade-space-xxl);
+}
+
+.comrade-legal__inner {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.comrade-legal__title {
+  margin: var(--comrade-space-sm) 0;
+  color: var(--comrade-text);
+}
+
+.comrade-legal__updated {
+  margin-bottom: var(--comrade-space-lg);
+  color: var(--comrade-text-muted);
+}
+
+.comrade-legal__section {
+  margin-top: var(--comrade-space-lg);
+  padding-top: var(--comrade-space-md);
+  border-top: 1px solid var(--comrade-border);
+}
+
+.comrade-legal__section h2 {
+  margin-bottom: var(--comrade-space-sm);
+  color: var(--comrade-text);
+  font-size: 1.25rem;
+}
+
+.comrade-legal__section p,
+.comrade-legal__section li {
+  color: var(--comrade-text-muted);
+  line-height: 1.7;
+}
+
+.comrade-legal__section ul {
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+
+.comrade-legal__section a {
+  color: var(--comrade-primary);
+  text-decoration: underline;
+}
+
+.comrade-legal__section a:hover {
+  color: var(--comrade-primary-hover);
+}
