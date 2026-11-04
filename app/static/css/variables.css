@@ -16,10 +16,10 @@
   color-scheme: light;
 
   /* Surfaces */
-  --comrade-bg: #f9eee2;
+  --comrade-bg: #fdf0de; /* logo background cream */
   --comrade-surface: #ffffff;
-  --comrade-surface-soft: #fdf6ee;
-  --comrade-surface-deep: #f2e4d2; /* one step warmer/darker than
+  --comrade-surface-soft: #fef6ea;
+  --comrade-surface-deep: #f5e5cc; /* one step warmer/darker than
     --comrade-bg, for alternating section bands (see about.css) */
 
   /* Brand */
@@ -31,13 +31,16 @@
   /* Text */
   --comrade-text: #221a18;
   --comrade-text-muted: #6f6460;
-  --comrade-text-on-primary: #fdf6ee;
+  --comrade-text-on-primary: #fef6ea;
 
   /* Structure */
-  --comrade-border: #e9dccb;
-  --comrade-border-strong: #ddccb4;
+  --comrade-border: #ecdcc2;
+  --comrade-border-strong: #e0cdae;
   --comrade-shadow: rgba(94, 47, 32, 0.14);
   --comrade-shadow-soft: rgba(94, 47, 32, 0.08);
+  --comrade-shadow-faint: rgba(94, 47, 32, 0.04);
+  --comrade-overlay: rgba(34, 26, 24, 0.5); /* modal scrim */
+  --comrade-highlight: rgba(255, 255, 255, 0.24); /* inset button sheen */
 
   /* Radii */
   --comrade-radius-sm: 10px;
@@ -83,7 +86,7 @@
      treatment. See navbar.css. */
   --comrade-glass-bg: color-mix(in srgb, var(--comrade-bg) 80%, transparent);
   --comrade-glass-border: color-mix(in srgb, var(--comrade-border) 65%, transparent);
-  --comrade-glass-bg-fallback: #f6ecdf; /* opaque, slightly deeper than
+  --comrade-glass-bg-fallback: #f8ebd6; /* opaque, slightly deeper than
     --comrade-bg; used only where backdrop-filter is unsupported */
 
   /* Layered z-index scale */

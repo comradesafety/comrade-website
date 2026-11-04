@@ -52,11 +52,12 @@
 .comrade-recruitment-progress__fill {
   position: absolute;
   inset: 0;
-  width: 12.5%;
   background-color: var(--comrade-primary);
   border-radius: var(--comrade-radius-pill);
+  transform: scaleX(0.125);
   transform-origin: left;
-  transition: width var(--comrade-transition-normal);
+  will-change: transform;
+  transition: transform var(--comrade-transition-normal);
 }
 
 .comrade-recruitment-progress__steps {
@@ -168,8 +169,8 @@
    drives the transition immediately after that. */
 .comrade-recruitment-step {
   opacity: 0;
-  transform: translateY(10px);
-  transition: opacity var(--comrade-transition-normal), transform var(--comrade-transition-normal);
+  transform: translateY(8px);
+  transition: opacity var(--comrade-transition-fast), transform var(--comrade-transition-fast);
 }
 
 .comrade-recruitment-step.is-entering {

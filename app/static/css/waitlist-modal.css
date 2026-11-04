@@ -16,23 +16,23 @@
   visibility: hidden;
   opacity: 0;
   pointer-events: none;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  transition: visibility var(--comrade-transition-normal),
-    opacity var(--comrade-transition-normal);
+  transition: visibility 0s linear 200ms,
+    opacity 200ms ease-out;
 }
 
 .comrade-waitlist-modal.is-open {
   visibility: visible;
   opacity: 1;
   pointer-events: auto;
+  transition-delay: 0s;
 }
 
-/* Semi-transparent blurred backdrop */
+/* Flat dimming scrim: no backdrop-filter, a blur over the whole page
+   re-rasterises on every animation frame and made opening laggy. */
 .comrade-waitlist-modal__backdrop {
   position: absolute;
   inset: 0;
-  background-color: rgba(34, 26, 24, 0.42);
+  background-color: var(--comrade-overlay);
   cursor: pointer;
 }
 
@@ -52,8 +52,8 @@
     var(--comrade-neumo-raised);
   padding: 2rem 2.25rem 1.75rem;
   transform: translateY(16px) scale(0.97);
-  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1),
-    opacity 320ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
   z-index: 2;
 
   /* Custom Slim Scrollbars (Firefox) */
@@ -102,13 +102,12 @@
   border: 1px solid var(--comrade-border);
   background-color: var(--comrade-surface);
   color: var(--comrade-text-muted);
-  box-shadow: 0 2px 6px rgba(94, 47, 32, 0.06);
+  box-shadow: 0 2px 6px var(--comrade-shadow-faint);
   cursor: pointer;
-  transition: background-color var(--comrade-transition-hover),
-    color var(--comrade-transition-hover),
-    transform var(--comrade-transition-hover),
-    border-color var(--comrade-transition-hover),
-    box-shadow var(--comrade-transition-hover);
+  transition: background-color var(--comrade-transition-fast),
+    color var(--comrade-transition-fast),
+    transform var(--comrade-transition-fast),
+    border-color var(--comrade-transition-fast);
 }
 
 .comrade-waitlist-modal__close:hover {
@@ -116,7 +115,7 @@
   color: var(--comrade-primary);
   border-color: var(--comrade-primary-light-strong);
   transform: scale(1.06);
-  box-shadow: 0 4px 10px rgba(94, 47, 32, 0.12);
+  box-shadow: 0 4px 10px var(--comrade-shadow-soft);
 }
 
 .comrade-waitlist-modal__close svg {
@@ -151,7 +150,6 @@
   height: 6px;
   border-radius: 50%;
   background-color: var(--comrade-primary);
-  box-shadow: 0 0 8px var(--comrade-primary);
 }
 
 .comrade-waitlist-modal__title {
@@ -257,10 +255,9 @@
   border: 1px solid var(--comrade-border);
   border-radius: var(--comrade-radius-sm);
   padding: 0.6rem 0.85rem;
-  box-shadow: inset 0 1px 2px rgba(94, 47, 32, 0.03);
-  transition: border-color var(--comrade-transition-normal),
-    box-shadow var(--comrade-transition-normal),
-    background-color var(--comrade-transition-normal);
+  box-shadow: inset 0 1px 2px var(--comrade-shadow-faint);
+  transition: border-color var(--comrade-transition-fast),
+    box-shadow var(--comrade-transition-fast);
 }
 
 .comrade-waitlist-input {
@@ -283,7 +280,7 @@
   outline: none;
   border-color: var(--comrade-primary);
   box-shadow: 0 0 0 3px var(--comrade-primary-light),
-    inset 0 1px 2px rgba(94, 47, 32, 0.03);
+    inset 0 1px 2px var(--comrade-shadow-faint);
   background-color: var(--comrade-surface);
 }
 
@@ -339,17 +336,16 @@
   background-color: var(--comrade-primary);
   color: var(--comrade-text-on-primary);
   box-shadow: 0 10px 24px var(--comrade-shadow),
-    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    inset 0 1px 0 var(--comrade-highlight);
   cursor: pointer;
   transition: transform var(--comrade-transition-fast),
-    background-color var(--comrade-transition-hover),
-    box-shadow var(--comrade-transition-hover);
+    background-color var(--comrade-transition-fast);
 }
 
 .comrade-waitlist-submit-btn:hover {
   background-color: var(--comrade-primary-hover);
   box-shadow: 0 14px 30px var(--comrade-shadow),
-    inset 0 1px 0 rgba(255, 255, 255, 0.26);
+    inset 0 1px 0 var(--comrade-highlight);
   transform: translateY(-1px);
 }
 
@@ -372,7 +368,7 @@
   height: 1.15rem;
   margin-top: -0.575rem;
   margin-left: -0.575rem;
-  border: 2px solid rgba(255, 255, 255, 0.4);
+  border: 2px solid var(--comrade-highlight);
   border-top-color: var(--comrade-surface);
   border-radius: 50%;
   animation: comrade-spin 0.7s linear infinite;

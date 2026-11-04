@@ -30,19 +30,8 @@
     gap: 0.55rem;
   }
 
-  .comrade-navbar__brand-mark {
-    height: 42px;
-  }
-
-  .comrade-navbar__brand-title {
-    font-size: 1.15rem;
-    letter-spacing: 0.14em;
-  }
-
-  .comrade-navbar__brand-tagline {
-    font-size: 0.4rem;
-    letter-spacing: 0.16em;
-    margin-top: 0.18rem;
+  .comrade-navbar__brand-logo {
+    height: 44px;
   }
 
   /* The scrolled state's shrink comes from navbar.css's
@@ -197,19 +186,8 @@
     gap: 0.45rem;
   }
 
-  .comrade-navbar__brand-mark {
-    height: 36px;
-  }
-
-  .comrade-navbar__brand-title {
-    font-size: 1.02rem;
-    letter-spacing: 0.12em;
-  }
-
-  .comrade-navbar__brand-tagline {
-    font-size: 0.36rem;
-    letter-spacing: 0.13em;
-    margin-top: 0.15rem;
+  .comrade-navbar__brand-logo {
+    height: 38px;
   }
 
   /* Smaller neumorphic shadow radii on mobile so the secondary/social
@@ -359,17 +337,7 @@
 }
 
 @media (max-width: 380px) {
-  .comrade-navbar__brand-mark {
-    height: 30px;
-  }
-
-  .comrade-navbar__brand-title {
-    font-size: 0.88rem;
-    letter-spacing: 0.1em;
-  }
-
-  .comrade-navbar__brand-tagline {
-    font-size: 0.3rem;
-    letter-spacing: 0.1em;
+  .comrade-navbar__brand-logo {
+    height: 32px;
   }
 }

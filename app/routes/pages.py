@@ -676,7 +676,7 @@ def careers_hardware():
     return render_template(
         "pages/careers.html",
         active_role="hardware",
-        page_title="Electronics & Hardware Intern | Careers | Comrade",
+        page_title="Electronics & Hardware Intern | Careers | Comrade Safety",
         page_meta_description="Join Comrade's product development team as an Electronics & Hardware Intern and help build technology for real-world personal safety.",
         hero=CAREERS_HERO,
         opening=CAREERS_OPENING,
@@ -703,7 +703,7 @@ def careers_graphics():
     return render_template(
         "pages/careers.html",
         active_role="graphics",
-        page_title="Graphic Designer Intern | Careers | Comrade",
+        page_title="Graphic Designer Intern | Careers | Comrade Safety",
         page_meta_description="Join Comrade's creative team as a Graphic Designer Intern and help shape the visual identity of personal safety technology.",
         hero=GRAPHICS_HERO,
         opening=GRAPHICS_OPENING,

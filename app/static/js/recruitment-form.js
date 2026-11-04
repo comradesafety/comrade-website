@@ -168,7 +168,7 @@ export function initializeRecruitmentForm() {
 
   function updateProgress(index) {
     if (progressFill) {
-      progressFill.style.width = `${((index + 1) / steps.length) * 100}%`;
+      progressFill.style.transform = `scaleX(${(index + 1) / steps.length})`;
     }
     progressStepEls.forEach((el, i) => {
       el.classList.toggle("is-current", i === index);
@@ -181,7 +181,15 @@ export function initializeRecruitmentForm() {
     const previous = steps[currentIndex];
     const next = steps[index];
 
-    const transitionDuration = prefersReducedMotion() ? 0 : 300; // matches --comrade-transition-normal
+    // Scroll starts immediately, in parallel with the fade, not after it.
+    if (formSection && !skipScroll) {
+      formSection.scrollIntoView({
+        behavior: prefersReducedMotion() ? "auto" : "smooth",
+        block: "start",
+      });
+    }
+
+    const transitionDuration = prefersReducedMotion() ? 0 : 150; // matches --comrade-transition-fast
 
     if (previous && !skipScroll) {
       previous.classList.remove("is-entering");
@@ -204,13 +212,6 @@ export function initializeRecruitmentForm() {
     if (backButton) backButton.hidden = isFirstStep;
     nextButton.hidden = isLastStep;
     submitButton.hidden = !isLastStep;
-
-    if (formSection && !skipScroll) {
-      formSection.scrollIntoView({
-        behavior: prefersReducedMotion() ? "auto" : "smooth",
-        block: "start",
-      });
-    }
 
     saveState();
   }

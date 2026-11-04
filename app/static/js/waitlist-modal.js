@@ -52,7 +52,7 @@ function setupModalTriggers(modal) {
     // Auto-focus the name field
     const nameInput = modal.querySelector("#waitlistName");
     if (nameInput) {
-      setTimeout(() => nameInput.focus(), 80);
+      requestAnimationFrame(() => nameInput.focus({ preventScroll: true }));
     }
   }
 
