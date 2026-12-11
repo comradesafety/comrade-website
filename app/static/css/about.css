@@ -414,7 +414,7 @@
 }
 
 /* The founder portrait is shown at its own intrinsic aspect ratio
-   (970 / 1622 -- a tall, fully-composed studio shot) rather than
+   (970 / 1380 -- cropped from the original 970 x 1622 studio shot) rather than
    cropped into a fixed box: the container's aspect-ratio is set to
    match the source file exactly, so there's nothing left to crop
    away. If this photo is ever swapped again, update the aspect-ratio
@@ -432,8 +432,8 @@
    exactly, it crops nothing perceptible in exchange. */
 .comrade-team-card--featured .comrade-team-card__visual {
   flex-shrink: 0;
-  width: 300px;
-  aspect-ratio: 970 / 1622;
+  width: 284px;
+  aspect-ratio: 970 / 1380;
   border-radius: var(--comrade-radius-md);
   border: 1px solid var(--comrade-border);
 }
@@ -444,10 +444,31 @@
      instead of letting it stretch the full remaining card width --
      the leftover space beside it is intentional, not a layout bug. */
   max-width: 620px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--comrade-space-md);
+}
+
+.comrade-team-card--featured .comrade-team-card__role {
+  grid-column: 1;
+  grid-row: 1;
 }
 
 .comrade-team-card--featured .comrade-team-card__name {
+  grid-column: 1;
+  grid-row: 2;
   font-size: 1.4rem;
+}
+
+.comrade-team-card--featured .comrade-team-card__contacts {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  align-self: center;
+  margin-top: 0;
+}
+
+.comrade-team-card--featured .comrade-team-card__message {
+  grid-column: 1 / -1;
 }
 
 /* ---- Standard variant: CTO / CMO. Same anatomy as the featured

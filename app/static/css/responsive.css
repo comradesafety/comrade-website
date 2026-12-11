@@ -164,11 +164,13 @@
   }
 
   .comrade-team-card--featured .comrade-team-card__body {
+    display: block;
     max-width: none;
   }
 
   .comrade-team-card--featured .comrade-team-card__contacts {
     justify-content: center;
+    margin-top: var(--comrade-space-sm);
   }
 
   .comrade-team-card--featured .comrade-team-card__visual {

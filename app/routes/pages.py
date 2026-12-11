@@ -160,6 +160,17 @@ ABOUT_TEAM_LEAD = {
 }
 ABOUT_TEAM_EXECS = [
     {
+        "role": "Co-Founder & Product Engineer",
+        "name": "Bhumika Kakade",
+        "photo": "team_images/Bhumika.png",
+        "alt": "Portrait of Bhumika Kakade, Co-Founder & Product Engineer of Comrade",
+        "initials": None,
+        "linkedin": "https://www.linkedin.com/in/bhumika-kakde-42724a391",
+        "instagram": "https://www.instagram.com/bhumikaa_1729",
+        "email": "kakdebhumikabharat@gmail.com",
+        "message": None,
+    },
+    {
         "role": "Chief Technology Officer",
         "name": "Divya Prakash",
         "photo": "team_images/CTO.png",
@@ -186,17 +197,6 @@ ABOUT_TEAM_EXECS = [
         # with placeholder copy. Add a message dict here (same shape
         # as the founder's/CTO's above) once one is provided; the
         # card will pick it up automatically.
-        "message": None,
-    },
-    {
-        "role": "Product Engineer",
-        "name": "Bhumika Kakade",
-        "photo": "team_images/Bhumika.png",
-        "alt": "Portrait of Bhumika Kakade, Product Engineer of Comrade",
-        "initials": None,
-        "linkedin": "https://www.linkedin.com/in/bhumika-kakde-42724a391",
-        "instagram": "https://www.instagram.com/bhumikaa_1729",
-        "email": "kakdebhumikabharat@gmail.com",
         "message": None,
     },
 ]
